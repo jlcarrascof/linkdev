@@ -1,0 +1,37 @@
+service: linkdev-api
+
+useDotenv: true
+
+provider:
+  name: aws
+  runtime: nodejs20.x
+  region: us-east-1 # O tu región preferida
+  memorySize: 512 # Empezamos ligeros para la capa gratuita
+  timeout: 29 # API Gateway tiene un límite de 30s
+  environment:
+    NODE_ENV: ${opt:stage, 'dev'}
+
+plugins:
+  - serverless-jetpack
+  - serverless-offline
+
+# Configuración del empaquetador (Jetpack es muy rápido)
+custom:
+  jetpack:
+    preInclude:
+      - '!**'
+    include:
+      - 'dist/**'
+      - 'package.json'
+      - 'node_modules/**'
+
+functions:
+  main:
+    handler: dist/lambda.handler # Apuntamos al JS compilado
+    events:
+      - http:
+          method: ANY
+          path: /
+      - http:
+          method: ANY
+          path: '{proxy+}'
