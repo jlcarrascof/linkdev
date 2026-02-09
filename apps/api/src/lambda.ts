@@ -5,7 +5,7 @@ import { Context, Handler } from 'aws-lambda';
 import express from 'express';
 import { AppModule } from './app.module';
 
-let cachedServer: Handler;
+let cachedServer: any;
 
 async function bootstrap() {
   if (!cachedServer) {
@@ -26,7 +26,8 @@ async function bootstrap() {
 }
 
 // Esta es la función que AWS Lambda llamará
-export const handler: Handler = async (event: any, context: Context, callback: any) => {
+export const handler: Handler = async (event: any, context: Context) => {
   const server = await bootstrap();
-  return server(event, context, callback);
+  // Al no pasar callback, serverless-express devuelve una promesa automáticamente
+  return server(event, context);
 };
