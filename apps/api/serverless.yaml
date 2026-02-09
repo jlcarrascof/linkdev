@@ -27,11 +27,8 @@ custom:
 
 functions:
   main:
-    handler: dist/lambda.handler # Apuntamos al JS compilado
+    handler: dist/lambda.handler
     events:
-      - http:
+      - httpApi:
           method: ANY
-          path: /
-      - http:
-          method: ANY
-          path: '{proxy+}'
+          path: /{proxy+}

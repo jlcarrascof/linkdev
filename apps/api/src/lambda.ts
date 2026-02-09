@@ -1,32 +1,31 @@
-import { NestFactory } from '@nestjs/core';
-import { ExpressAdapter } from '@nestjs/platform-express';
-import serverlessExpress from '@codegenie/serverless-express';
-import { Context, Handler } from 'aws-lambda';
 import express from 'express';
-import { AppModule } from './app.module';
+import serverless from 'serverless-http';
+import {
+  APIGatewayProxyEventV2,
+  Context,
+  APIGatewayProxyResultV2,
+} from 'aws-lambda';
 
-// Volvemos al tipo estricto Handler
-let cachedServer: Handler;
+let cachedServer: any;
 
 async function bootstrap() {
   if (!cachedServer) {
-    const expressApp = express();
-    const nestApp = await NestFactory.create(
-      AppModule,
-      new ExpressAdapter(expressApp),
-    );
-    
-    nestApp.enableCors();
-    await nestApp.init();
-    
-    cachedServer = serverlessExpress({ app: expressApp });
+    const app = express();
+
+    app.get('/', (req, res) => {
+      res.json({ message: 'Hello from serverless-http + httpApi v2' });
+    });
+
+    cachedServer = serverless(app);
   }
+
   return cachedServer;
 }
 
-// OJO AQUÍ: Reincorporamos el callback
-export const handler: Handler = async (event: any, context: Context, callback: any) => {
+export const handler = async (
+  event: APIGatewayProxyEventV2,
+  context: Context,
+): Promise<APIGatewayProxyResultV2> => {
   const server = await bootstrap();
-  // Pasamos los 3 argumentos explícitamente
-  return server(event, context, callback);
+  return server(event, context);
 };
