@@ -11,26 +11,28 @@ provider:
     NODE_ENV: ${opt:stage, 'dev'}
 
 plugins:
-  - serverless-jetpack
   - serverless-offline
 
 custom:
-  jetpack:
-    preInclude:
-      - '!**'
-    include:
-      - 'dist/**'
-      - 'package.json'
-      - 'node_modules/**'
-  # Mantenemos esto por si acaso, aunque con httpApi molesta menos
+  # Configuración del modo offline (Localhost)
   serverless-offline:
     noPrependStageInUrl: true
+
+# ESTA ES LA CLAVE DEL ÉXITO:
+# Le decimos manualmente qué archivos meter en el .zip
+package:
+  individually: true
+  patterns:
+    - '!**'              # 1. Primero ignoramos TODO (limpieza)
+    - 'dist/**'          # 2. Obligamos a incluir la carpeta compilada
+    - 'node_modules/**'  # 3. Incluimos las librerías necesarias
+    - 'package.json'     # 4. Incluimos el archivo de configuración
 
 functions:
   main:
     handler: dist/lambda.handler
     events:
-      # OJO: Aquí está la magia de la V2
+      # API Gateway V2 (Más rápido y barato)
       - httpApi:
           method: ANY
           path: /
