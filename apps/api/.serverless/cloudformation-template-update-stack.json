@@ -91,17 +91,16 @@
       "Properties": {
         "Code": {
           "S3Bucket": "serverless-framework-deployments-us-east-1-8b5d453a-a25d",
-          "S3Key": "serverless/linkdev-api/dev/1770664039003-2026-02-09T19:07:19.003Z/linkdev-api.zip"
+          "S3Key": "serverless/linkdev-api/dev/1770664419760-2026-02-09T19:13:39.760Z/linkdev-api.zip"
         },
-        "Handler": "src/lambda.handler",
+        "Handler": "dist/lambda.handler",
         "Runtime": "nodejs20.x",
         "FunctionName": "linkdev-api-dev-main",
         "MemorySize": 512,
         "Timeout": 29,
         "Environment": {
           "Variables": {
-            "NODE_ENV": "dev",
-            "NODE_OPTIONS": "--enable-source-maps"
+            "NODE_ENV": "dev"
           }
         },
         "Role": {
@@ -115,14 +114,14 @@
         "MainLogGroup"
       ]
     },
-    "MainLambdaVersion92ReVP9jfP1wl0fP1I28KnGJbv0lrHM3LlWRG9ZzPTc": {
+    "MainLambdaVersionnACVfjve9GrzmkpgGjvm9mZppolpMhOpVtf68qoFQ": {
       "Type": "AWS::Lambda::Version",
       "DeletionPolicy": "Retain",
       "Properties": {
         "FunctionName": {
           "Ref": "MainLambdaFunction"
         },
-        "CodeSha256": "c65Mi70I4TAyoHjwYFBGIdbQfACmznv+2wHSGn0uFUs="
+        "CodeSha256": "YXPPGNYzA6zhj9g34gzHs4vzu6xSBrhFYcGXzTxGwIE="
       }
     },
     "HttpApi": {
@@ -252,7 +251,7 @@
     "MainLambdaFunctionQualifiedArn": {
       "Description": "Current Lambda function version",
       "Value": {
-        "Ref": "MainLambdaVersion92ReVP9jfP1wl0fP1I28KnGJbv0lrHM3LlWRG9ZzPTc"
+        "Ref": "MainLambdaVersionnACVfjve9GrzmkpgGjvm9mZppolpMhOpVtf68qoFQ"
       },
       "Export": {
         "Name": "sls-linkdev-api-dev-MainLambdaFunctionQualifiedArn"

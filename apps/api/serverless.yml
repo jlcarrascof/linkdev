@@ -10,29 +10,38 @@ provider:
   environment:
     NODE_ENV: ${opt:stage, 'dev'}
 
+# DESACTIVAR ESBUILD
 build:
-  esbuild:
-    bundle: true
-    minify: false
-    sourcemap: true
-    target: node20
-    platform: node
-    # CRÍTICO: Preservar decoradores y metadata
-    keepNames: true
-    external:
-      - '@nestjs/microservices'
-      - '@nestjs/websockets'
-      - '@nestjs/platform-socket.io'
-      - 'class-transformer'
-      - 'class-validator'
-    # Configuración TypeScript para decoradores
-    tsconfigRaw: |
-      {
-        "compilerOptions": {
-          "experimentalDecorators": true,
-          "emitDecoratorMetadata": true
-        }
-      }
+  esbuild: false
+
+# EMPAQUETAR MANUALMENTE
+package:
+  patterns:
+    # Excluir archivos innecesarios
+    - '!.git/**'
+    - '!.vscode/**'
+    - '!test/**'
+    - '!src/**'
+    - '!*.md'
+    - '!tsconfig*.json'
+    - '!eslint*'
+    - '!jest.config.js'
+    - '!.prettierrc'
+    # Excluir node_modules pesados innecesarios
+    - '!node_modules/@types/**'
+    - '!node_modules/**/test/**'
+    - '!node_modules/**/tests/**'
+    - '!node_modules/**/*.md'
+    - '!node_modules/**/*.map'
+    - '!node_modules/**/LICENSE*'
+    - '!node_modules/**/README*'
+    - '!node_modules/**/.github/**'
+    - '!node_modules/**/docs/**'
+    - '!node_modules/**/examples/**'
+    # Incluir lo necesario
+    - 'dist/**'
+    - 'node_modules/**'
+    - 'package.json'
 
 plugins:
   - serverless-offline
@@ -43,7 +52,7 @@ custom:
 
 functions:
   main:
-    handler: src/lambda.handler
+    handler: dist/lambda.handler
     events:
       - httpApi:
           method: ANY
