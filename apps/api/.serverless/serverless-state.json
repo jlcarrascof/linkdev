@@ -108,16 +108,17 @@
             "Properties": {
               "Code": {
                 "S3Bucket": "serverless-framework-deployments-us-east-1-8b5d453a-a25d",
-                "S3Key": "serverless/linkdev-api/dev/1770660233369-2026-02-09T18:03:53.369Z/main.zip"
+                "S3Key": "serverless/linkdev-api/dev/1770664039003-2026-02-09T19:07:19.003Z/linkdev-api.zip"
               },
-              "Handler": "dist/lambda.handler",
+              "Handler": "src/lambda.handler",
               "Runtime": "nodejs20.x",
               "FunctionName": "linkdev-api-dev-main",
               "MemorySize": 512,
               "Timeout": 29,
               "Environment": {
                 "Variables": {
-                  "NODE_ENV": "dev"
+                  "NODE_ENV": "dev",
+                  "NODE_OPTIONS": "--enable-source-maps"
                 }
               },
               "Role": {
@@ -131,14 +132,14 @@
               "MainLogGroup"
             ]
           },
-          "MainLambdaVersionT5dseENnaGHb8w41KnjCCGhVsoMaybVp733vxpjjqk": {
+          "MainLambdaVersion92ReVP9jfP1wl0fP1I28KnGJbv0lrHM3LlWRG9ZzPTc": {
             "Type": "AWS::Lambda::Version",
             "DeletionPolicy": "Retain",
             "Properties": {
               "FunctionName": {
                 "Ref": "MainLambdaFunction"
               },
-              "CodeSha256": "BCn+qiiedbwOsNIWmzZ2HJrjQ06EMNyVxh4Qz/eYebo="
+              "CodeSha256": "c65Mi70I4TAyoHjwYFBGIdbQfACmznv+2wHSGn0uFUs="
             }
           },
           "HttpApi": {
@@ -265,7 +266,7 @@
           "MainLambdaFunctionQualifiedArn": {
             "Description": "Current Lambda function version",
             "Value": {
-              "Ref": "MainLambdaVersionT5dseENnaGHb8w41KnjCCGhVsoMaybVp733vxpjjqk"
+              "Ref": "MainLambdaVersion92ReVP9jfP1wl0fP1I28KnGJbv0lrHM3LlWRG9ZzPTc"
             },
             "Export": {
               "Name": "sls-linkdev-api-dev-MainLambdaFunctionQualifiedArn"
@@ -320,7 +321,7 @@
     "pluginsData": {},
     "functions": {
       "main": {
-        "handler": "dist/lambda.handler",
+        "handler": "src/lambda.handler",
         "events": [
           {
             "httpApi": {
@@ -340,14 +341,15 @@
           }
         ],
         "name": "linkdev-api-dev-main",
-        "package": {
-          "artifact": ".serverless/main.zip"
+        "environment": {
+          "NODE_OPTIONS": "--enable-source-maps"
         },
+        "package": {},
         "memory": 512,
         "timeout": 29,
         "runtime": "nodejs20.x",
         "vpc": {},
-        "versionLogicalId": "MainLambdaVersionT5dseENnaGHb8w41KnjCCGhVsoMaybVp733vxpjjqk"
+        "versionLogicalId": "MainLambdaVersion92ReVP9jfP1wl0fP1I28KnGJbv0lrHM3LlWRG9ZzPTc"
       }
     },
     "configValidationMode": "warn",
@@ -358,23 +360,29 @@
       "provider": {
         "$ref": "$[\"service\"][\"provider\"]"
       },
+      "build": {
+        "esbuild": {
+          "bundle": true,
+          "minify": false,
+          "sourcemap": true,
+          "target": "node20",
+          "platform": "node",
+          "keepNames": true,
+          "external": [
+            "@nestjs/microservices",
+            "@nestjs/websockets",
+            "@nestjs/platform-socket.io",
+            "class-transformer",
+            "class-validator"
+          ],
+          "tsconfigRaw": "{\n  \"compilerOptions\": {\n    \"experimentalDecorators\": true,\n    \"emitDecoratorMetadata\": true\n  }\n}\n"
+        }
+      },
       "plugins": {
         "$ref": "$[\"service\"][\"plugins\"]"
       },
       "custom": {
         "$ref": "$[\"service\"][\"custom\"]"
-      },
-      "package": {
-        "individually": true,
-        "patterns": [
-          "!**",
-          "dist/**",
-          "node_modules/**",
-          "package.json"
-        ],
-        "artifactsS3KeyDirname": "serverless/linkdev-api/dev/code-artifacts",
-        "deploymentBucket": "serverless-framework-deployments-us-east-1-8b5d453a-a25d",
-        "artifactDirectoryName": "serverless/linkdev-api/dev/1770660233369-2026-02-09T18:03:53.369Z"
       },
       "functions": {
         "$ref": "$[\"service\"][\"functions\"]"
@@ -382,11 +390,13 @@
     },
     "appId": null,
     "orgId": null,
+    "build": {
+      "$ref": "$[\"service\"][\"initialServerlessConfig\"][\"build\"]"
+    },
     "layers": {}
   },
   "package": {
-    "individually": true,
-    "artifactDirectoryName": "serverless/linkdev-api/dev/1770660233369-2026-02-09T18:03:53.369Z",
-    "artifact": ""
+    "artifactDirectoryName": "serverless/linkdev-api/dev/1770664039003-2026-02-09T19:07:19.003Z",
+    "artifact": "linkdev-api.zip"
   }
 }

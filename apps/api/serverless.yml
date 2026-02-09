@@ -10,29 +10,41 @@ provider:
   environment:
     NODE_ENV: ${opt:stage, 'dev'}
 
+build:
+  esbuild:
+    bundle: true
+    minify: false
+    sourcemap: true
+    target: node20
+    platform: node
+    # CRÍTICO: Preservar decoradores y metadata
+    keepNames: true
+    external:
+      - '@nestjs/microservices'
+      - '@nestjs/websockets'
+      - '@nestjs/platform-socket.io'
+      - 'class-transformer'
+      - 'class-validator'
+    # Configuración TypeScript para decoradores
+    tsconfigRaw: |
+      {
+        "compilerOptions": {
+          "experimentalDecorators": true,
+          "emitDecoratorMetadata": true
+        }
+      }
+
 plugins:
   - serverless-offline
 
 custom:
-  # Configuración del modo offline (Localhost)
   serverless-offline:
     noPrependStageInUrl: true
 
-# ESTA ES LA CLAVE DEL ÉXITO:
-# Le decimos manualmente qué archivos meter en el .zip
-package:
-  individually: true
-  patterns:
-    - '!**'              # 1. Primero ignoramos TODO (limpieza)
-    - 'dist/**'          # 2. Obligamos a incluir la carpeta compilada
-    - 'node_modules/**'  # 3. Incluimos las librerías necesarias
-    - 'package.json'     # 4. Incluimos el archivo de configuración
-
 functions:
   main:
-    handler: dist/lambda.handler
+    handler: src/lambda.handler
     events:
-      # API Gateway V2 (Más rápido y barato)
       - httpApi:
           method: ANY
           path: /
