@@ -5,7 +5,8 @@ import { Context, Handler } from 'aws-lambda';
 import express from 'express';
 import { AppModule } from './app.module';
 
-let cachedServer: any;
+// Volvemos al tipo estricto Handler
+let cachedServer: Handler;
 
 async function bootstrap() {
   if (!cachedServer) {
@@ -15,9 +16,7 @@ async function bootstrap() {
       new ExpressAdapter(expressApp),
     );
     
-    // Habilitar CORS es vital para que el Frontend (Vue) pueda hablar con esto
     nestApp.enableCors();
-    
     await nestApp.init();
     
     cachedServer = serverlessExpress({ app: expressApp });
@@ -25,9 +24,9 @@ async function bootstrap() {
   return cachedServer;
 }
 
-// Esta es la función que AWS Lambda llamará
-export const handler: Handler = async (event: any, context: Context) => {
+// OJO AQUÍ: Reincorporamos el callback
+export const handler: Handler = async (event: any, context: Context, callback: any) => {
   const server = await bootstrap();
-  // Al no pasar callback, serverless-express devuelve una promesa automáticamente
-  return server(event, context);
+  // Pasamos los 3 argumentos explícitamente
+  return server(event, context, callback);
 };
