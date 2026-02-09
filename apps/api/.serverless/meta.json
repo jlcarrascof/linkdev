@@ -110,7 +110,7 @@
               "Properties": {
                 "Code": {
                   "S3Bucket": "serverless-framework-deployments-us-east-1-8b5d453a-a25d",
-                  "S3Key": "serverless/linkdev-api/dev/1770658025198-2026-02-09T17:27:05.198Z/main.zip"
+                  "S3Key": "serverless/linkdev-api/dev/1770660233369-2026-02-09T18:03:53.369Z/main.zip"
                 },
                 "Handler": "dist/lambda.handler",
                 "Runtime": "nodejs20.x",
@@ -133,14 +133,14 @@
                 "MainLogGroup"
               ]
             },
-            "MainLambdaVersionSk4aRk3H1V16wpY61S0Ly6PcuZ9vvdsb3ns6h41t34": {
+            "MainLambdaVersionT5dseENnaGHb8w41KnjCCGhVsoMaybVp733vxpjjqk": {
               "Type": "AWS::Lambda::Version",
               "DeletionPolicy": "Retain",
               "Properties": {
                 "FunctionName": {
                   "Ref": "MainLambdaFunction"
                 },
-                "CodeSha256": "gluw8hN5nxp7A1p0fI0C6XnHKi7ktjCxyJ9KDxgPVHQ="
+                "CodeSha256": "BCn+qiiedbwOsNIWmzZ2HJrjQ06EMNyVxh4Qz/eYebo="
               }
             },
             "HttpApi": {
@@ -270,7 +270,7 @@
             "MainLambdaFunctionQualifiedArn": {
               "Description": "Current Lambda function version",
               "Value": {
-                "Ref": "MainLambdaVersionSk4aRk3H1V16wpY61S0Ly6PcuZ9vvdsb3ns6h41t34"
+                "Ref": "MainLambdaVersionT5dseENnaGHb8w41KnjCCGhVsoMaybVp733vxpjjqk"
               },
               "Export": {
                 "Name": "sls-linkdev-api-dev-MainLambdaFunctionQualifiedArn"
@@ -332,7 +332,7 @@
         ],
         "artifactsS3KeyDirname": "serverless/linkdev-api/dev/code-artifacts",
         "deploymentBucket": "serverless-framework-deployments-us-east-1-8b5d453a-a25d",
-        "artifactDirectoryName": "serverless/linkdev-api/dev/1770658025198-2026-02-09T17:27:05.198Z"
+        "artifactDirectoryName": "serverless/linkdev-api/dev/1770660233369-2026-02-09T18:03:53.369Z"
       },
       "functions": {
         "main": {
@@ -363,7 +363,7 @@
           "timeout": 29,
           "runtime": "nodejs20.x",
           "vpc": {},
-          "versionLogicalId": "MainLambdaVersionSk4aRk3H1V16wpY61S0Ly6PcuZ9vvdsb3ns6h41t34"
+          "versionLogicalId": "MainLambdaVersionT5dseENnaGHb8w41KnjCCGhVsoMaybVp733vxpjjqk"
         }
       }
     },
@@ -471,7 +471,7 @@
             "Properties": {
               "Code": {
                 "S3Bucket": "serverless-framework-deployments-us-east-1-8b5d453a-a25d",
-                "S3Key": "serverless/linkdev-api/dev/1770658025198-2026-02-09T17:27:05.198Z/main.zip"
+                "S3Key": "serverless/linkdev-api/dev/1770660233369-2026-02-09T18:03:53.369Z/main.zip"
               },
               "Handler": "dist/lambda.handler",
               "Runtime": "nodejs20.x",
@@ -494,14 +494,14 @@
               "MainLogGroup"
             ]
           },
-          "MainLambdaVersionSk4aRk3H1V16wpY61S0Ly6PcuZ9vvdsb3ns6h41t34": {
+          "MainLambdaVersionT5dseENnaGHb8w41KnjCCGhVsoMaybVp733vxpjjqk": {
             "Type": "AWS::Lambda::Version",
             "DeletionPolicy": "Retain",
             "Properties": {
               "FunctionName": {
                 "Ref": "MainLambdaFunction"
               },
-              "CodeSha256": "gluw8hN5nxp7A1p0fI0C6XnHKi7ktjCxyJ9KDxgPVHQ="
+              "CodeSha256": "BCn+qiiedbwOsNIWmzZ2HJrjQ06EMNyVxh4Qz/eYebo="
             }
           },
           "HttpApi": {
@@ -631,7 +631,7 @@
           "MainLambdaFunctionQualifiedArn": {
             "Description": "Current Lambda function version",
             "Value": {
-              "Ref": "MainLambdaVersionSk4aRk3H1V16wpY61S0Ly6PcuZ9vvdsb3ns6h41t34"
+              "Ref": "MainLambdaVersionT5dseENnaGHb8w41KnjCCGhVsoMaybVp733vxpjjqk"
             },
             "Export": {
               "Name": "sls-linkdev-api-dev-MainLambdaFunctionQualifiedArn"
@@ -689,8 +689,7 @@
       "deploy"
     ],
     "options": {
-      "stage": "dev",
-      "force": true
+      "stage": "dev"
     },
     "orgId": "4e6eb49b-6080-47e1-9b23-54859f424162",
     "orgName": "jjmartinezf",
@@ -700,12 +699,12 @@
     "serviceProviderAwsCfStackName": "linkdev-api-dev",
     "serviceProviderAwsCfStackId": "arn:aws:cloudformation:us-east-1:343218193800:stack/linkdev-api-dev/46616670-05d4-11f1-b7d4-0ec6bc7ac86d",
     "serviceProviderAwsCfStackCreated": "2026-02-09T16:27:49.833Z",
-    "serviceProviderAwsCfStackUpdated": "2026-02-09T16:47:23.950Z",
+    "serviceProviderAwsCfStackUpdated": "2026-02-09T17:56:08.601Z",
     "serviceProviderAwsCfStackStatus": "UPDATE_COMPLETE",
     "serviceProviderAwsCfStackOutputs": [
       {
         "OutputKey": "MainLambdaFunctionQualifiedArn",
-        "OutputValue": "arn:aws:lambda:us-east-1:343218193800:function:linkdev-api-dev-main:1",
+        "OutputValue": "arn:aws:lambda:us-east-1:343218193800:function:linkdev-api-dev-main:3",
         "Description": "Current Lambda function version",
         "ExportName": "sls-linkdev-api-dev-MainLambdaFunctionQualifiedArn"
       },
@@ -820,7 +819,7 @@
           "Properties": {
             "Code": {
               "S3Bucket": "serverless-framework-deployments-us-east-1-8b5d453a-a25d",
-              "S3Key": "serverless/linkdev-api/dev/1770658025198-2026-02-09T17:27:05.198Z/main.zip"
+              "S3Key": "serverless/linkdev-api/dev/1770660233369-2026-02-09T18:03:53.369Z/main.zip"
             },
             "Handler": "dist/lambda.handler",
             "Runtime": "nodejs20.x",
@@ -843,14 +842,14 @@
             "MainLogGroup"
           ]
         },
-        "MainLambdaVersionSk4aRk3H1V16wpY61S0Ly6PcuZ9vvdsb3ns6h41t34": {
+        "MainLambdaVersionT5dseENnaGHb8w41KnjCCGhVsoMaybVp733vxpjjqk": {
           "Type": "AWS::Lambda::Version",
           "DeletionPolicy": "Retain",
           "Properties": {
             "FunctionName": {
               "Ref": "MainLambdaFunction"
             },
-            "CodeSha256": "gluw8hN5nxp7A1p0fI0C6XnHKi7ktjCxyJ9KDxgPVHQ="
+            "CodeSha256": "BCn+qiiedbwOsNIWmzZ2HJrjQ06EMNyVxh4Qz/eYebo="
           }
         },
         "HttpApi": {
@@ -980,7 +979,7 @@
         "MainLambdaFunctionQualifiedArn": {
           "Description": "Current Lambda function version",
           "Value": {
-            "Ref": "MainLambdaVersionSk4aRk3H1V16wpY61S0Ly6PcuZ9vvdsb3ns6h41t34"
+            "Ref": "MainLambdaVersionT5dseENnaGHb8w41KnjCCGhVsoMaybVp733vxpjjqk"
           },
           "Export": {
             "Name": "sls-linkdev-api-dev-MainLambdaFunctionQualifiedArn"
