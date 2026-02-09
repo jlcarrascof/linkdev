@@ -1,24 +1,26 @@
-import express from 'express';
+import { NestFactory } from '@nestjs/core';
+import { ExpressAdapter } from '@nestjs/platform-express';
 import serverless from 'serverless-http';
-import {
-  APIGatewayProxyEventV2,
-  Context,
-  APIGatewayProxyResultV2,
-} from 'aws-lambda';
+import { APIGatewayProxyEventV2, Context, APIGatewayProxyResultV2 } from 'aws-lambda';
+import express from 'express';
+import { AppModule } from './app.module';
 
 let cachedServer: any;
 
 async function bootstrap() {
   if (!cachedServer) {
-    const app = express();
+    const expressApp = express();
+    
+    const app = await NestFactory.create(
+      AppModule,
+      new ExpressAdapter(expressApp),
+    );
+    
+    app.enableCors();
+    await app.init();
 
-    app.get('/', (req, res) => {
-      res.json({ message: 'Hello from serverless-http + httpApi v2' });
-    });
-
-    cachedServer = serverless(app);
+    cachedServer = serverless(expressApp);
   }
-
   return cachedServer;
 }
 
