@@ -19,6 +19,7 @@ build:
     bundle: true
     minify: false
     sourcemap: true
+    config: './esbuild.config.js'
     # Excluimos cosas de Nest que pesan y no se usan en Lambda HTTP
     external:
       - '@nestjs/microservices'
