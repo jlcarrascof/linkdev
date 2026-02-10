@@ -108,7 +108,7 @@
             "Properties": {
               "Code": {
                 "S3Bucket": "serverless-framework-deployments-us-east-1-8b5d453a-a25d",
-                "S3Key": "serverless/linkdev-api/dev/1770685801419-2026-02-10T01:10:01.419Z/main.zip"
+                "S3Key": "serverless/linkdev-api/dev/1770688495302-2026-02-10T01:54:55.302Z/main.zip"
               },
               "Handler": "dist/lambda.handler",
               "Runtime": "nodejs20.x",
@@ -131,14 +131,14 @@
               "MainLogGroup"
             ]
           },
-          "MainLambdaVersionyicHjnSpBgPkkvKH32JBT17ROn2b3TGSEMPO2mwg": {
+          "MainLambdaVersionQ6xfJyrIGZvTPuJXFoiDppmfOjiWsVCHt3NE2rVWuE": {
             "Type": "AWS::Lambda::Version",
             "DeletionPolicy": "Retain",
             "Properties": {
               "FunctionName": {
                 "Ref": "MainLambdaFunction"
               },
-              "CodeSha256": "tN+4eTDXGxEHWHI+uyZB31F3L/uEO8oldp5pQu8uaOs="
+              "CodeSha256": "XhwI05FOkvNtyL/4R857SvmT3KAQIGxNcymKU/6LLng="
             }
           },
           "HttpApi": {
@@ -265,7 +265,7 @@
           "MainLambdaFunctionQualifiedArn": {
             "Description": "Current Lambda function version",
             "Value": {
-              "Ref": "MainLambdaVersionyicHjnSpBgPkkvKH32JBT17ROn2b3TGSEMPO2mwg"
+              "Ref": "MainLambdaVersionQ6xfJyrIGZvTPuJXFoiDppmfOjiWsVCHt3NE2rVWuE"
             },
             "Export": {
               "Name": "sls-linkdev-api-dev-MainLambdaFunctionQualifiedArn"
@@ -342,7 +342,7 @@
         "timeout": 29,
         "runtime": "nodejs20.x",
         "vpc": {},
-        "versionLogicalId": "MainLambdaVersionyicHjnSpBgPkkvKH32JBT17ROn2b3TGSEMPO2mwg"
+        "versionLogicalId": "MainLambdaVersionQ6xfJyrIGZvTPuJXFoiDppmfOjiWsVCHt3NE2rVWuE"
       }
     },
     "configValidationMode": "warn",
@@ -366,7 +366,7 @@
         ],
         "artifactsS3KeyDirname": "serverless/linkdev-api/dev/code-artifacts",
         "deploymentBucket": "serverless-framework-deployments-us-east-1-8b5d453a-a25d",
-        "artifactDirectoryName": "serverless/linkdev-api/dev/1770685801419-2026-02-10T01:10:01.419Z"
+        "artifactDirectoryName": "serverless/linkdev-api/dev/1770688495302-2026-02-10T01:54:55.302Z"
       },
       "functions": {
         "$ref": "$[\"service\"][\"functions\"]"
@@ -378,7 +378,7 @@
   },
   "package": {
     "individually": true,
-    "artifactDirectoryName": "serverless/linkdev-api/dev/1770685801419-2026-02-10T01:10:01.419Z",
+    "artifactDirectoryName": "serverless/linkdev-api/dev/1770688495302-2026-02-10T01:54:55.302Z",
     "artifact": ""
   }
 }
