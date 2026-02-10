@@ -17,8 +17,8 @@ build:
   esbuild: false 
 
 plugins:
-  - serverless-offline
   - serverless-esbuild # 2. ENCENDEMOS EL PLUGIN EXPERTO
+  - serverless-offline
 
 # 3. CONFIGURAMOS EL PLUGIN (Aquí sí podemos usar archivos JS)
 custom:
