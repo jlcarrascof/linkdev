@@ -5,25 +5,32 @@ provider:
   name: aws
   runtime: nodejs20.x
   region: us-east-1
-  memorySize: 512 # Un poco más de RAM para que Nest arranque rápido
-  timeout: 29     # API Gateway tiene un límite de 29s
+  memorySize: 512
+  timeout: 29
   environment:
     NODE_ENV: production
+
+# SECCIÓN NUEVA DE LA V4:
+# Aquí le decimos "Usa tu poder nativo para empaquetar TS"
+build:
+  esbuild:
+    bundle: true
+    minify: false
+    sourcemap: true
+    # Excluimos cosas de Nest que pesan y no se usan en Lambda HTTP
+    external:
+      - '@nestjs/microservices'
+      - '@nestjs/websockets'
+      - 'class-transformer/storage'
+      - '@fastify/static'
 
 plugins:
   - serverless-offline
 
-package:
-  individually: true
-  patterns:
-    - '!**'              # 1. Ignoramos todo (limpieza)
-    - 'dist/**'          # 2. INCLUIMOS el código compilado
-    - 'node_modules/**'  # 3. INCLUIMOS las dependencias (vital)
-    - 'package.json'     # 4. Metadatos
-
 functions:
   main:
-    handler: dist/lambda.handler
+    # OJO: Apuntamos directo al archivo TypeScript. Serverless lo compila solo.
+    handler: src/lambda.handler
     events:
       - httpApi:
           method: ANY
