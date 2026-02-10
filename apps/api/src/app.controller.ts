@@ -1,12 +1,13 @@
 import { Controller, Get } from '@nestjs/common';
-import { AppService } from './app.service';
 
 @Controller()
 export class AppController {
-  constructor(private readonly appService: AppService) {}
+  // BORRAMOS EL CONSTRUCTOR Y EL SERVICIO POR HOY
+  // constructor(private readonly appService: AppService) {}
 
   @Get()
   getHello(): string {
-    return this.appService.getHello();
+    // Respondemos directo, sin intermediarios
+    return '¡HOLA MUNDO DESDE AWS LAMBDA! 🚀 (Sin inyeccion)';
   }
 }
