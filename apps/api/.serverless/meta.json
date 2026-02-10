@@ -12,17 +12,117 @@
         "region": "us-east-1",
         "memorySize": 512,
         "timeout": 29,
+        "deploymentBucket": null,
         "environment": {
           "NODE_ENV": "production"
         },
         "stage": "dev",
-        "versionFunctions": true
+        "versionFunctions": true,
+        "deploymentBucketObject": {
+          "maxPreviousDeploymentArtifacts": 5
+        },
+        "compiledCloudFormationTemplate": {
+          "AWSTemplateFormatVersion": "2010-09-09",
+          "Description": "The AWS CloudFormation template for this Serverless application",
+          "Resources": {
+            "MainLogGroup": {
+              "Type": "AWS::Logs::LogGroup",
+              "Properties": {
+                "LogGroupName": "/aws/lambda/linkdev-api-dev-main"
+              }
+            },
+            "IamRoleLambdaExecution": {
+              "Type": "AWS::IAM::Role",
+              "Properties": {
+                "AssumeRolePolicyDocument": {
+                  "Version": "2012-10-17",
+                  "Statement": [
+                    {
+                      "Effect": "Allow",
+                      "Principal": {
+                        "Service": [
+                          "lambda.amazonaws.com"
+                        ]
+                      },
+                      "Action": [
+                        "sts:AssumeRole"
+                      ]
+                    }
+                  ]
+                },
+                "Policies": [
+                  {
+                    "PolicyName": {
+                      "Fn::Join": [
+                        "-",
+                        [
+                          "linkdev-api",
+                          "dev",
+                          "lambda"
+                        ]
+                      ]
+                    },
+                    "PolicyDocument": {
+                      "Version": "2012-10-17",
+                      "Statement": [
+                        {
+                          "Effect": "Allow",
+                          "Action": [
+                            "logs:CreateLogStream",
+                            "logs:CreateLogGroup",
+                            "logs:TagResource"
+                          ],
+                          "Resource": [
+                            {
+                              "Fn::Sub": "arn:${AWS::Partition}:logs:${AWS::Region}:${AWS::AccountId}:log-group:/aws/lambda/linkdev-api-dev*:*"
+                            }
+                          ]
+                        },
+                        {
+                          "Effect": "Allow",
+                          "Action": [
+                            "logs:PutLogEvents"
+                          ],
+                          "Resource": [
+                            {
+                              "Fn::Sub": "arn:${AWS::Partition}:logs:${AWS::Region}:${AWS::AccountId}:log-group:/aws/lambda/linkdev-api-dev*:*:*"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "Path": "/",
+                "RoleName": {
+                  "Fn::Join": [
+                    "-",
+                    [
+                      "linkdev-api",
+                      "dev",
+                      {
+                        "Ref": "AWS::Region"
+                      },
+                      "lambdaRole"
+                    ]
+                  ]
+                }
+              }
+            }
+          },
+          "Outputs": {
+            "ServerlessDeploymentBucketName": {
+              "Value": "serverless-framework-deployments-us-east-1-8b5d453a-a25d"
+            }
+          }
+        }
       },
       "build": {
         "esbuild": {
           "bundle": true,
           "minify": false,
           "sourcemap": true,
+          "config": "./esbuild.config.js",
           "external": [
             "@nestjs/microservices",
             "@nestjs/websockets",
@@ -61,11 +161,110 @@
       "region": "us-east-1",
       "memorySize": 512,
       "timeout": 29,
+      "deploymentBucket": null,
       "environment": {
         "NODE_ENV": "production"
       },
       "stage": "dev",
-      "versionFunctions": true
+      "versionFunctions": true,
+      "deploymentBucketObject": {
+        "maxPreviousDeploymentArtifacts": 5
+      },
+      "compiledCloudFormationTemplate": {
+        "AWSTemplateFormatVersion": "2010-09-09",
+        "Description": "The AWS CloudFormation template for this Serverless application",
+        "Resources": {
+          "MainLogGroup": {
+            "Type": "AWS::Logs::LogGroup",
+            "Properties": {
+              "LogGroupName": "/aws/lambda/linkdev-api-dev-main"
+            }
+          },
+          "IamRoleLambdaExecution": {
+            "Type": "AWS::IAM::Role",
+            "Properties": {
+              "AssumeRolePolicyDocument": {
+                "Version": "2012-10-17",
+                "Statement": [
+                  {
+                    "Effect": "Allow",
+                    "Principal": {
+                      "Service": [
+                        "lambda.amazonaws.com"
+                      ]
+                    },
+                    "Action": [
+                      "sts:AssumeRole"
+                    ]
+                  }
+                ]
+              },
+              "Policies": [
+                {
+                  "PolicyName": {
+                    "Fn::Join": [
+                      "-",
+                      [
+                        "linkdev-api",
+                        "dev",
+                        "lambda"
+                      ]
+                    ]
+                  },
+                  "PolicyDocument": {
+                    "Version": "2012-10-17",
+                    "Statement": [
+                      {
+                        "Effect": "Allow",
+                        "Action": [
+                          "logs:CreateLogStream",
+                          "logs:CreateLogGroup",
+                          "logs:TagResource"
+                        ],
+                        "Resource": [
+                          {
+                            "Fn::Sub": "arn:${AWS::Partition}:logs:${AWS::Region}:${AWS::AccountId}:log-group:/aws/lambda/linkdev-api-dev*:*"
+                          }
+                        ]
+                      },
+                      {
+                        "Effect": "Allow",
+                        "Action": [
+                          "logs:PutLogEvents"
+                        ],
+                        "Resource": [
+                          {
+                            "Fn::Sub": "arn:${AWS::Partition}:logs:${AWS::Region}:${AWS::AccountId}:log-group:/aws/lambda/linkdev-api-dev*:*:*"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ],
+              "Path": "/",
+              "RoleName": {
+                "Fn::Join": [
+                  "-",
+                  [
+                    "linkdev-api",
+                    "dev",
+                    {
+                      "Ref": "AWS::Region"
+                    },
+                    "lambdaRole"
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        "Outputs": {
+          "ServerlessDeploymentBucketName": {
+            "Value": "serverless-framework-deployments-us-east-1-8b5d453a-a25d"
+          }
+        }
+      }
     },
     "dashboard": {
       "isEnabledForService": false,
@@ -76,14 +275,16 @@
       "serviceProvider": null,
       "instanceParameters": null
     },
-    "serviceRawFile": "service: linkdev-api\nuseDotenv: true\n\nprovider:\n  name: aws\n  runtime: nodejs20.x\n  region: us-east-1\n  memorySize: 512\n  timeout: 29\n  environment:\n    NODE_ENV: production\n\n# SECCIÓN NUEVA DE LA V4:\n# Aquí le decimos \"Usa tu poder nativo para empaquetar TS\"\nbuild:\n  esbuild:\n    bundle: true\n    minify: false\n    sourcemap: true\n    # Excluimos cosas de Nest que pesan y no se usan en Lambda HTTP\n    external:\n      - '@nestjs/microservices'\n      - '@nestjs/websockets'\n      - 'class-transformer/storage'\n      - '@fastify/static'\n\nplugins:\n  - serverless-offline\n\nfunctions:\n  main:\n    # OJO: Apuntamos directo al archivo TypeScript. Serverless lo compila solo.\n    handler: src/lambda.handler\n    events:\n      - httpApi:\n          method: ANY\n          path: /\n      - httpApi:\n          method: ANY\n          path: /{proxy+}",
-    "command": [
-      "logs"
-    ],
-    "options": {
-      "startTime": "10m",
-      "function": "main"
+    "error": {
+      "message": "Build failed with 1 error:\n/home/jjmartinezf/.serverless/releases/4.31.2/package/node_modules/esbuild/lib/main.js:259:12: ERROR: Invalid option in build() call: \"config\"",
+      "stack": "ServerlessError2: Build failed with 1 error:\n/home/jjmartinezf/.serverless/releases/4.31.2/package/node_modules/esbuild/lib/main.js:259:12: ERROR: Invalid option in build() call: \"config\"\n    at Esbuild._build (file:///home/jjmartinezf/.serverless/releases/4.31.2/package/dist/sf-core.js:1790:16867)\n    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)\n    at async before:package:createDeploymentArtifacts (file:///home/jjmartinezf/.serverless/releases/4.31.2/package/dist/sf-core.js:1790:5195)\n    at async PluginManager.runHooks (file:///home/jjmartinezf/.serverless/releases/4.31.2/package/dist/sf-core.js:1923:11246)\n    at async PluginManager.invoke (file:///home/jjmartinezf/.serverless/releases/4.31.2/package/dist/sf-core.js:1923:11956)\n    at async PluginManager.spawn (file:///home/jjmartinezf/.serverless/releases/4.31.2/package/dist/sf-core.js:1923:12383)\n    at async before:deploy:deploy (file:///home/jjmartinezf/.serverless/releases/4.31.2/package/dist/sf-core.js:1550:54840)\n    at async PluginManager.runHooks (file:///home/jjmartinezf/.serverless/releases/4.31.2/package/dist/sf-core.js:1923:11246)\n    at async PluginManager.invoke (file:///home/jjmartinezf/.serverless/releases/4.31.2/package/dist/sf-core.js:1923:11956)\n    at async PluginManager.run (file:///home/jjmartinezf/.serverless/releases/4.31.2/package/dist/sf-core.js:1923:12754)",
+      "code": "ESBULD_BUILD_ERROR"
     },
+    "serviceRawFile": "service: linkdev-api\nuseDotenv: true\n\nprovider:\n  name: aws\n  runtime: nodejs20.x\n  region: us-east-1\n  memorySize: 512\n  timeout: 29\n  deploymentBucket:            \n    maxPreviousDeploymentArtifacts: 5 \n  environment:\n    NODE_ENV: production\n\n# SECCIÓN NUEVA DE LA V4:\n# Aquí le decimos \"Usa tu poder nativo para empaquetar TS\"\nbuild:\n  esbuild:\n    bundle: true\n    minify: false\n    sourcemap: true\n    config: './esbuild.config.js'\n    # Excluimos cosas de Nest que pesan y no se usan en Lambda HTTP\n    external:\n      - '@nestjs/microservices'\n      - '@nestjs/websockets'\n      - 'class-transformer/storage'\n      - '@fastify/static'\n\nplugins:\n  - serverless-offline\n\nfunctions:\n  main:\n    # OJO: Apuntamos directo al archivo TypeScript. Serverless lo compila solo.\n    handler: src/lambda.handler\n    events:\n      - httpApi:\n          method: ANY\n          path: /\n      - httpApi:\n          method: ANY\n          path: /{proxy+}",
+    "command": [
+      "deploy"
+    ],
+    "options": {},
     "orgId": "4e6eb49b-6080-47e1-9b23-54859f424162",
     "orgName": "jjmartinezf",
     "userId": "l55JnjCLTygspQNMGk",
