@@ -20,101 +20,6 @@
         "versionFunctions": true,
         "deploymentBucketObject": {
           "maxPreviousDeploymentArtifacts": 5
-        },
-        "compiledCloudFormationTemplate": {
-          "AWSTemplateFormatVersion": "2010-09-09",
-          "Description": "The AWS CloudFormation template for this Serverless application",
-          "Resources": {
-            "MainLogGroup": {
-              "Type": "AWS::Logs::LogGroup",
-              "Properties": {
-                "LogGroupName": "/aws/lambda/linkdev-api-dev-main"
-              }
-            },
-            "IamRoleLambdaExecution": {
-              "Type": "AWS::IAM::Role",
-              "Properties": {
-                "AssumeRolePolicyDocument": {
-                  "Version": "2012-10-17",
-                  "Statement": [
-                    {
-                      "Effect": "Allow",
-                      "Principal": {
-                        "Service": [
-                          "lambda.amazonaws.com"
-                        ]
-                      },
-                      "Action": [
-                        "sts:AssumeRole"
-                      ]
-                    }
-                  ]
-                },
-                "Policies": [
-                  {
-                    "PolicyName": {
-                      "Fn::Join": [
-                        "-",
-                        [
-                          "linkdev-api",
-                          "dev",
-                          "lambda"
-                        ]
-                      ]
-                    },
-                    "PolicyDocument": {
-                      "Version": "2012-10-17",
-                      "Statement": [
-                        {
-                          "Effect": "Allow",
-                          "Action": [
-                            "logs:CreateLogStream",
-                            "logs:CreateLogGroup",
-                            "logs:TagResource"
-                          ],
-                          "Resource": [
-                            {
-                              "Fn::Sub": "arn:${AWS::Partition}:logs:${AWS::Region}:${AWS::AccountId}:log-group:/aws/lambda/linkdev-api-dev*:*"
-                            }
-                          ]
-                        },
-                        {
-                          "Effect": "Allow",
-                          "Action": [
-                            "logs:PutLogEvents"
-                          ],
-                          "Resource": [
-                            {
-                              "Fn::Sub": "arn:${AWS::Partition}:logs:${AWS::Region}:${AWS::AccountId}:log-group:/aws/lambda/linkdev-api-dev*:*:*"
-                            }
-                          ]
-                        }
-                      ]
-                    }
-                  }
-                ],
-                "Path": "/",
-                "RoleName": {
-                  "Fn::Join": [
-                    "-",
-                    [
-                      "linkdev-api",
-                      "dev",
-                      {
-                        "Ref": "AWS::Region"
-                      },
-                      "lambdaRole"
-                    ]
-                  ]
-                }
-              }
-            }
-          },
-          "Outputs": {
-            "ServerlessDeploymentBucketName": {
-              "Value": "serverless-framework-deployments-us-east-1-8b5d453a-a25d"
-            }
-          }
         }
       },
       "build": {
@@ -157,8 +62,7 @@
               }
             }
           ],
-          "name": "linkdev-api-dev-main",
-          "package": {}
+          "name": "linkdev-api-dev-main"
         }
       }
     },
@@ -176,101 +80,6 @@
       "versionFunctions": true,
       "deploymentBucketObject": {
         "maxPreviousDeploymentArtifacts": 5
-      },
-      "compiledCloudFormationTemplate": {
-        "AWSTemplateFormatVersion": "2010-09-09",
-        "Description": "The AWS CloudFormation template for this Serverless application",
-        "Resources": {
-          "MainLogGroup": {
-            "Type": "AWS::Logs::LogGroup",
-            "Properties": {
-              "LogGroupName": "/aws/lambda/linkdev-api-dev-main"
-            }
-          },
-          "IamRoleLambdaExecution": {
-            "Type": "AWS::IAM::Role",
-            "Properties": {
-              "AssumeRolePolicyDocument": {
-                "Version": "2012-10-17",
-                "Statement": [
-                  {
-                    "Effect": "Allow",
-                    "Principal": {
-                      "Service": [
-                        "lambda.amazonaws.com"
-                      ]
-                    },
-                    "Action": [
-                      "sts:AssumeRole"
-                    ]
-                  }
-                ]
-              },
-              "Policies": [
-                {
-                  "PolicyName": {
-                    "Fn::Join": [
-                      "-",
-                      [
-                        "linkdev-api",
-                        "dev",
-                        "lambda"
-                      ]
-                    ]
-                  },
-                  "PolicyDocument": {
-                    "Version": "2012-10-17",
-                    "Statement": [
-                      {
-                        "Effect": "Allow",
-                        "Action": [
-                          "logs:CreateLogStream",
-                          "logs:CreateLogGroup",
-                          "logs:TagResource"
-                        ],
-                        "Resource": [
-                          {
-                            "Fn::Sub": "arn:${AWS::Partition}:logs:${AWS::Region}:${AWS::AccountId}:log-group:/aws/lambda/linkdev-api-dev*:*"
-                          }
-                        ]
-                      },
-                      {
-                        "Effect": "Allow",
-                        "Action": [
-                          "logs:PutLogEvents"
-                        ],
-                        "Resource": [
-                          {
-                            "Fn::Sub": "arn:${AWS::Partition}:logs:${AWS::Region}:${AWS::AccountId}:log-group:/aws/lambda/linkdev-api-dev*:*:*"
-                          }
-                        ]
-                      }
-                    ]
-                  }
-                }
-              ],
-              "Path": "/",
-              "RoleName": {
-                "Fn::Join": [
-                  "-",
-                  [
-                    "linkdev-api",
-                    "dev",
-                    {
-                      "Ref": "AWS::Region"
-                    },
-                    "lambdaRole"
-                  ]
-                ]
-              }
-            }
-          }
-        },
-        "Outputs": {
-          "ServerlessDeploymentBucketName": {
-            "Value": "serverless-framework-deployments-us-east-1-8b5d453a-a25d"
-          }
-        }
       }
     },
     "dashboard": {
@@ -282,15 +91,14 @@
       "serviceProvider": null,
       "instanceParameters": null
     },
-    "error": {
-      "message": "esbuildDecorators is not a function",
-      "stack": "TypeError: esbuildDecorators is not a function\n    at Object.<anonymous> (/home/jjmartinezf/linkdev/apps/api/esbuild-plugins.js:6:3)\n    at Module._compile (node:internal/modules/cjs/loader:1688:14)\n    at Object..js (node:internal/modules/cjs/loader:1820:10)\n    at Module.load (node:internal/modules/cjs/loader:1423:32)\n    at Function._load (node:internal/modules/cjs/loader:1246:12)\n    at TracingChannel.traceSync (node:diagnostics_channel:322:14)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)\n    at Module.require (node:internal/modules/cjs/loader:1445:12)\n    at require (node:internal/modules/helpers:135:16)\n    at get plugins (/home/jjmartinezf/linkdev/node_modules/.pnpm/serverless-esbuild@1.57.0_esbuild@0.27.3/node_modules/serverless-esbuild/dist/index.js:182:23)"
-    },
     "serviceRawFile": "service: linkdev-api\nuseDotenv: true\n\nprovider:\n  name: aws\n  runtime: nodejs20.x\n  region: us-east-1\n  memorySize: 512\n  timeout: 29\n  deploymentBucket:\n    maxPreviousDeploymentArtifacts: 5\n  environment:\n    NODE_ENV: production\n\n# 1. APAGAMOS EL MOTOR NATIVO (Adiós conflicto)\nbuild:\n  esbuild: false \n\nplugins:\n  - serverless-offline\n  - serverless-esbuild # 2. ENCENDEMOS EL PLUGIN EXPERTO\n\n# 3. CONFIGURAMOS EL PLUGIN (Aquí sí podemos usar archivos JS)\ncustom:\n  esbuild:\n    bundle: true\n    minify: false\n    sourcemap: true\n    target: node20\n    platform: node\n    # Aquí cargamos el archivo que tiene el plugin de los decoradores\n    plugins: ./esbuild-plugins.js \n    exclude:\n      - '@nestjs/microservices'\n      - '@nestjs/websockets'\n      - 'class-transformer/storage'\n      - '@fastify/static'\n\nfunctions:\n  main:\n    handler: src/lambda.handler\n    events:\n      - httpApi:\n          method: ANY\n          path: /\n      - httpApi:\n          method: ANY\n          path: /{proxy+}",
     "command": [
-      "deploy"
+      "logs"
     ],
-    "options": {},
+    "options": {
+      "startTime": "5m",
+      "function": "main"
+    },
     "orgId": "4e6eb49b-6080-47e1-9b23-54859f424162",
     "orgName": "jjmartinezf",
     "userId": "l55JnjCLTygspQNMGk",
@@ -299,12 +107,12 @@
     "serviceProviderAwsCfStackName": "linkdev-api-dev",
     "serviceProviderAwsCfStackId": "arn:aws:cloudformation:us-east-1:343218193800:stack/linkdev-api-dev/46616670-05d4-11f1-b7d4-0ec6bc7ac86d",
     "serviceProviderAwsCfStackCreated": "2026-02-09T16:27:49.833Z",
-    "serviceProviderAwsCfStackUpdated": "2026-02-10T02:42:21.856Z",
+    "serviceProviderAwsCfStackUpdated": "2026-02-10T13:30:19.648Z",
     "serviceProviderAwsCfStackStatus": "UPDATE_COMPLETE",
     "serviceProviderAwsCfStackOutputs": [
       {
         "OutputKey": "MainLambdaFunctionQualifiedArn",
-        "OutputValue": "arn:aws:lambda:us-east-1:343218193800:function:linkdev-api-dev-main:14",
+        "OutputValue": "arn:aws:lambda:us-east-1:343218193800:function:linkdev-api-dev-main:15",
         "Description": "Current Lambda function version",
         "ExportName": "sls-linkdev-api-dev-MainLambdaFunctionQualifiedArn"
       },
