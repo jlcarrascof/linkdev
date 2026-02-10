@@ -118,12 +118,21 @@
         }
       },
       "build": {
+        "esbuild": false
+      },
+      "plugins": [
+        "serverless-offline",
+        "serverless-esbuild"
+      ],
+      "custom": {
         "esbuild": {
           "bundle": true,
           "minify": false,
           "sourcemap": true,
-          "config": "./esbuild.config.js",
-          "external": [
+          "target": "node20",
+          "platform": "node",
+          "plugins": "./esbuild-plugins.js",
+          "exclude": [
             "@nestjs/microservices",
             "@nestjs/websockets",
             "class-transformer/storage",
@@ -131,9 +140,6 @@
           ]
         }
       },
-      "plugins": [
-        "serverless-offline"
-      ],
       "functions": {
         "main": {
           "handler": "src/lambda.handler",
@@ -151,7 +157,8 @@
               }
             }
           ],
-          "name": "linkdev-api-dev-main"
+          "name": "linkdev-api-dev-main",
+          "package": {}
         }
       }
     },
@@ -276,11 +283,10 @@
       "instanceParameters": null
     },
     "error": {
-      "message": "Build failed with 1 error:\n/home/jjmartinezf/.serverless/releases/4.31.2/package/node_modules/esbuild/lib/main.js:259:12: ERROR: Invalid option in build() call: \"config\"",
-      "stack": "ServerlessError2: Build failed with 1 error:\n/home/jjmartinezf/.serverless/releases/4.31.2/package/node_modules/esbuild/lib/main.js:259:12: ERROR: Invalid option in build() call: \"config\"\n    at Esbuild._build (file:///home/jjmartinezf/.serverless/releases/4.31.2/package/dist/sf-core.js:1790:16867)\n    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)\n    at async before:package:createDeploymentArtifacts (file:///home/jjmartinezf/.serverless/releases/4.31.2/package/dist/sf-core.js:1790:5195)\n    at async PluginManager.runHooks (file:///home/jjmartinezf/.serverless/releases/4.31.2/package/dist/sf-core.js:1923:11246)\n    at async PluginManager.invoke (file:///home/jjmartinezf/.serverless/releases/4.31.2/package/dist/sf-core.js:1923:11956)\n    at async PluginManager.spawn (file:///home/jjmartinezf/.serverless/releases/4.31.2/package/dist/sf-core.js:1923:12383)\n    at async before:deploy:deploy (file:///home/jjmartinezf/.serverless/releases/4.31.2/package/dist/sf-core.js:1550:54840)\n    at async PluginManager.runHooks (file:///home/jjmartinezf/.serverless/releases/4.31.2/package/dist/sf-core.js:1923:11246)\n    at async PluginManager.invoke (file:///home/jjmartinezf/.serverless/releases/4.31.2/package/dist/sf-core.js:1923:11956)\n    at async PluginManager.run (file:///home/jjmartinezf/.serverless/releases/4.31.2/package/dist/sf-core.js:1923:12754)",
-      "code": "ESBULD_BUILD_ERROR"
+      "message": "esbuildDecorators is not a function",
+      "stack": "TypeError: esbuildDecorators is not a function\n    at Object.<anonymous> (/home/jjmartinezf/linkdev/apps/api/esbuild-plugins.js:6:3)\n    at Module._compile (node:internal/modules/cjs/loader:1688:14)\n    at Object..js (node:internal/modules/cjs/loader:1820:10)\n    at Module.load (node:internal/modules/cjs/loader:1423:32)\n    at Function._load (node:internal/modules/cjs/loader:1246:12)\n    at TracingChannel.traceSync (node:diagnostics_channel:322:14)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)\n    at Module.require (node:internal/modules/cjs/loader:1445:12)\n    at require (node:internal/modules/helpers:135:16)\n    at get plugins (/home/jjmartinezf/linkdev/node_modules/.pnpm/serverless-esbuild@1.57.0_esbuild@0.27.3/node_modules/serverless-esbuild/dist/index.js:182:23)"
     },
-    "serviceRawFile": "service: linkdev-api\nuseDotenv: true\n\nprovider:\n  name: aws\n  runtime: nodejs20.x\n  region: us-east-1\n  memorySize: 512\n  timeout: 29\n  deploymentBucket:            \n    maxPreviousDeploymentArtifacts: 5 \n  environment:\n    NODE_ENV: production\n\n# SECCIÓN NUEVA DE LA V4:\n# Aquí le decimos \"Usa tu poder nativo para empaquetar TS\"\nbuild:\n  esbuild:\n    bundle: true\n    minify: false\n    sourcemap: true\n    config: './esbuild.config.js'\n    # Excluimos cosas de Nest que pesan y no se usan en Lambda HTTP\n    external:\n      - '@nestjs/microservices'\n      - '@nestjs/websockets'\n      - 'class-transformer/storage'\n      - '@fastify/static'\n\nplugins:\n  - serverless-offline\n\nfunctions:\n  main:\n    # OJO: Apuntamos directo al archivo TypeScript. Serverless lo compila solo.\n    handler: src/lambda.handler\n    events:\n      - httpApi:\n          method: ANY\n          path: /\n      - httpApi:\n          method: ANY\n          path: /{proxy+}",
+    "serviceRawFile": "service: linkdev-api\nuseDotenv: true\n\nprovider:\n  name: aws\n  runtime: nodejs20.x\n  region: us-east-1\n  memorySize: 512\n  timeout: 29\n  deploymentBucket:\n    maxPreviousDeploymentArtifacts: 5\n  environment:\n    NODE_ENV: production\n\n# 1. APAGAMOS EL MOTOR NATIVO (Adiós conflicto)\nbuild:\n  esbuild: false \n\nplugins:\n  - serverless-offline\n  - serverless-esbuild # 2. ENCENDEMOS EL PLUGIN EXPERTO\n\n# 3. CONFIGURAMOS EL PLUGIN (Aquí sí podemos usar archivos JS)\ncustom:\n  esbuild:\n    bundle: true\n    minify: false\n    sourcemap: true\n    target: node20\n    platform: node\n    # Aquí cargamos el archivo que tiene el plugin de los decoradores\n    plugins: ./esbuild-plugins.js \n    exclude:\n      - '@nestjs/microservices'\n      - '@nestjs/websockets'\n      - 'class-transformer/storage'\n      - '@fastify/static'\n\nfunctions:\n  main:\n    handler: src/lambda.handler\n    events:\n      - httpApi:\n          method: ANY\n          path: /\n      - httpApi:\n          method: ANY\n          path: /{proxy+}",
     "command": [
       "deploy"
     ],

@@ -7,32 +7,37 @@ provider:
   region: us-east-1
   memorySize: 512
   timeout: 29
-  deploymentBucket:            
-    maxPreviousDeploymentArtifacts: 5 
+  deploymentBucket:
+    maxPreviousDeploymentArtifacts: 5
   environment:
     NODE_ENV: production
 
-# SECCIÓN NUEVA DE LA V4:
-# Aquí le decimos "Usa tu poder nativo para empaquetar TS"
+# 1. APAGAMOS EL MOTOR NATIVO (Adiós conflicto)
 build:
+  esbuild: false 
+
+plugins:
+  - serverless-offline
+  - serverless-esbuild # 2. ENCENDEMOS EL PLUGIN EXPERTO
+
+# 3. CONFIGURAMOS EL PLUGIN (Aquí sí podemos usar archivos JS)
+custom:
   esbuild:
     bundle: true
     minify: false
     sourcemap: true
-    config: './esbuild.config.js'
-    # Excluimos cosas de Nest que pesan y no se usan en Lambda HTTP
-    external:
+    target: node20
+    platform: node
+    # Aquí cargamos el archivo que tiene el plugin de los decoradores
+    plugins: ./esbuild-plugins.js 
+    exclude:
       - '@nestjs/microservices'
       - '@nestjs/websockets'
       - 'class-transformer/storage'
       - '@fastify/static'
 
-plugins:
-  - serverless-offline
-
 functions:
   main:
-    # OJO: Apuntamos directo al archivo TypeScript. Serverless lo compila solo.
     handler: src/lambda.handler
     events:
       - httpApi:
