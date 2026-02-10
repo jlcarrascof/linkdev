@@ -1,0 +1,120 @@
+{
+  "/home/jjmartinezf/linkdev/apps/api/serverless.yml": {
+    "versionFramework": "4.31.2",
+    "servicePath": "/home/jjmartinezf/linkdev/apps/api/serverless.yml",
+    "serviceConfigFileName": "serverless.yml",
+    "service": {
+      "service": "linkdev-api",
+      "useDotenv": true,
+      "provider": {
+        "name": "aws",
+        "runtime": "nodejs20.x",
+        "region": "us-east-1",
+        "memorySize": 512,
+        "timeout": 29,
+        "environment": {
+          "NODE_ENV": "production"
+        },
+        "stage": "dev",
+        "versionFunctions": true
+      },
+      "plugins": [
+        "serverless-offline"
+      ],
+      "package": {
+        "individually": true,
+        "patterns": [
+          "!**",
+          "dist/**",
+          "node_modules/**",
+          "package.json"
+        ],
+        "artifactsS3KeyDirname": "serverless/linkdev-api/dev/code-artifacts"
+      },
+      "functions": {
+        "main": {
+          "handler": "dist/lambda.handler",
+          "events": [
+            {
+              "httpApi": {
+                "method": "ANY",
+                "path": "/"
+              }
+            },
+            {
+              "httpApi": {
+                "method": "ANY",
+                "path": "/{proxy+}"
+              }
+            }
+          ],
+          "name": "linkdev-api-dev-main"
+        }
+      }
+    },
+    "provider": {
+      "name": "aws",
+      "runtime": "nodejs20.x",
+      "region": "us-east-1",
+      "memorySize": 512,
+      "timeout": 29,
+      "environment": {
+        "NODE_ENV": "production"
+      },
+      "stage": "dev",
+      "versionFunctions": true
+    },
+    "dashboard": {
+      "isEnabledForService": false,
+      "requiredAuthentication": false,
+      "orgFeaturesInUse": null,
+      "orgObservabilityIntegrations": null,
+      "serviceAppId": null,
+      "serviceProvider": null,
+      "instanceParameters": null
+    },
+    "serviceRawFile": "service: linkdev-api\nuseDotenv: true\n\nprovider:\n  name: aws\n  runtime: nodejs20.x\n  region: us-east-1\n  memorySize: 512 # Un poco más de RAM para que Nest arranque rápido\n  timeout: 29     # API Gateway tiene un límite de 29s\n  environment:\n    NODE_ENV: production\n\nplugins:\n  - serverless-offline\n\npackage:\n  individually: true\n  patterns:\n    - '!**'              # 1. Ignoramos todo (limpieza)\n    - 'dist/**'          # 2. INCLUIMOS el código compilado\n    - 'node_modules/**'  # 3. INCLUIMOS las dependencias (vital)\n    - 'package.json'     # 4. Metadatos\n\nfunctions:\n  main:\n    handler: dist/lambda.handler\n    events:\n      - httpApi:\n          method: ANY\n          path: /\n      - httpApi:\n          method: ANY\n          path: /{proxy+}",
+    "command": [
+      "logs"
+    ],
+    "options": {
+      "startTime": "5m",
+      "function": "main"
+    },
+    "orgId": "4e6eb49b-6080-47e1-9b23-54859f424162",
+    "orgName": "jjmartinezf",
+    "userId": "l55JnjCLTygspQNMGk",
+    "userName": "jjmartinezf",
+    "serviceProviderAwsAccountId": "343218193800",
+    "serviceProviderAwsCfStackName": "linkdev-api-dev",
+    "serviceProviderAwsCfStackId": "arn:aws:cloudformation:us-east-1:343218193800:stack/linkdev-api-dev/46616670-05d4-11f1-b7d4-0ec6bc7ac86d",
+    "serviceProviderAwsCfStackCreated": "2026-02-09T16:27:49.833Z",
+    "serviceProviderAwsCfStackUpdated": "2026-02-10T01:10:08.666Z",
+    "serviceProviderAwsCfStackStatus": "UPDATE_COMPLETE",
+    "serviceProviderAwsCfStackOutputs": [
+      {
+        "OutputKey": "MainLambdaFunctionQualifiedArn",
+        "OutputValue": "arn:aws:lambda:us-east-1:343218193800:function:linkdev-api-dev-main:8",
+        "Description": "Current Lambda function version",
+        "ExportName": "sls-linkdev-api-dev-MainLambdaFunctionQualifiedArn"
+      },
+      {
+        "OutputKey": "HttpApiId",
+        "OutputValue": "r6ql2p8lra",
+        "Description": "Id of the HTTP API",
+        "ExportName": "sls-linkdev-api-dev-HttpApiId"
+      },
+      {
+        "OutputKey": "ServerlessDeploymentBucketName",
+        "OutputValue": "serverless-framework-deployments-us-east-1-8b5d453a-a25d",
+        "ExportName": "sls-linkdev-api-dev-ServerlessDeploymentBucketName"
+      },
+      {
+        "OutputKey": "HttpApiUrl",
+        "OutputValue": "https://r6ql2p8lra.execute-api.us-east-1.amazonaws.com",
+        "Description": "URL of the HTTP API",
+        "ExportName": "sls-linkdev-api-dev-HttpApiUrl"
+      }
+    ]
+  }
+}

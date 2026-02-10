@@ -1,0 +1,33 @@
+service: linkdev-api
+useDotenv: true
+
+provider:
+  name: aws
+  runtime: nodejs20.x
+  region: us-east-1
+  memorySize: 512 # Un poco más de RAM para que Nest arranque rápido
+  timeout: 29     # API Gateway tiene un límite de 29s
+  environment:
+    NODE_ENV: production
+
+plugins:
+  - serverless-offline
+
+package:
+  individually: true
+  patterns:
+    - '!**'              # 1. Ignoramos todo (limpieza)
+    - 'dist/**'          # 2. INCLUIMOS el código compilado
+    - 'node_modules/**'  # 3. INCLUIMOS las dependencias (vital)
+    - 'package.json'     # 4. Metadatos
+
+functions:
+  main:
+    handler: dist/lambda.handler
+    events:
+      - httpApi:
+          method: ANY
+          path: /
+      - httpApi:
+          method: ANY
+          path: /{proxy+}
